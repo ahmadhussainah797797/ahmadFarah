@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Farah ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  overflow: hidden;
+  text-align: center;
+  color: white;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+button {
+  border: none;
+  padding: 12px 25px;
+  margin: 10px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yes { background: #ff4d6d; color: white; font-size: 22px; }
+#no { background: rgba(255,255,255,0.3); color: white; font-size: 18px; }
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* final scene */
+.scene {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.big {
+  font-size: 42px;
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="app" class="container">
+  <h1>Farah Alsibai 🥺💖</h1>
+  <p>I know you're upset with me...</p>
+  <p>But can I ask you something from my heart?</p>
+
+  <button id="yes" onclick="firstYes()">Yes 💕</button>
+  <button id="no" onclick="shrinkNo()">No 😢</button>
+</div>
+
+<script>
+
+let yesSize = 22;
+let noSize = 18;
+
+/* SHRINK + MOVE NO */
+function shrinkNo() {
+  const noBtn = document.getElementById("no");
+
+  if (noSize > 6) {
+    noSize -= 2;
+    yesSize += 4;
+
+    noBtn.style.fontSize = noSize + "px";
+    document.getElementById("yes").style.fontSize = yesSize + "px";
+  }
+
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random() * 80 + "vw";
+  noBtn.style.top = Math.random() * 80 + "vh";
+}
+
+/* STEP 1 */
+function firstYes() {
+  document.getElementById("app").innerHTML = `
+    <h2>Thank you for giving me a chance 💖</h2>
+    <p>I know I hurt you... and I'm really sorry.</p>
+    <p>I didn’t treat you the way you deserved.</p>
+    <p>And I regret that more than anything.</p>
+    <p>Can I ask you something honestly?</p>
+    <button onclick="memoryStep()">Okay...</button>
+    <button onclick="secondNo()">No</button>
+  `;
+}
+
+/* MEMORY STEP */
+function memoryStep() {
+  document.getElementById("app").innerHTML = `
+    <h2>Just think for a second 🤍</h2>
+    <p>Think about our moments...</p>
+    <p>The laughs, the talks, the little things.</p>
+    <p>Do they still mean something to you?</p>
+    <button onclick="middleStep()">Yes...</button>
+    <button onclick="secondNo()">No</button>
+  `;
+}
+
+/* FEELING STEP */
+function middleStep() {
+  document.getElementById("app").innerHTML = `
+    <h2>Be honest with me 🥺</h2>
+    <p>Do you still feel something for me... even a little?</p>
+    <button onclick="secondYes()">Yes...</button>
+    <button onclick="secondNo()">No</button>
+  `;
+}
+
+/* STEP 2 YES */
+function secondYes() {
+  document.getElementById("app").innerHTML = `
+    <h2>That means everything to me 💖</h2>
+    <p>I don’t want to lose you.</p>
+    <p>I want to do things right this time.</p>
+    <p>I’ll listen more, care more, and actually show it.</p>
+    <p>Not just words… real actions.</p>
+    <p>Will you give us another chance? 💔➡️❤️</p>
+
+    <button onclick="finalScene()">Yes… one more chance ❤️</button>
+  `;
+}
+
+/* STEP NO LOOP */
+function secondNo() {
+  document.getElementById("app").innerHTML = `
+    <h2>😔</h2>
+    <p>I understand... I really do.</p>
+    <p>But if there’s even 1% chance…</p>
+    <p>Please don’t give up on us completely.</p>
+    <button onclick="memoryStep()">Just think once more...</button>
+  `;
+}
+
+/* FINAL SCENE */
+function finalScene() {
+  document.body.innerHTML = `
+    <div class="scene">
+      <div class="big">💖 Thank You 💖</div>
+      <p>I won’t take you for granted again.</p>
+      <p>This time… I’ll prove it.</p>
+      <br>
+      <p><strong>I love you.</strong></p>
+      <p>I will always be in love with you.</p>
+      <p>No one can come into my life other than you.</p>
+    </div>
+  `;
+}
+
+/* HEARTS */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerText = "💖";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
